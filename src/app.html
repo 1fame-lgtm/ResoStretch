@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr" data-theme="verre">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:">
+  <title>ResoStretch</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="reso.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-image"></div>
+    <div class="backdrop-dim"></div>
+  </div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="traffic">
+        <button class="light" id="winClose" title="Fermer (reste dans la zone de notification)" aria-label="Fermer">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg>
+        </button>
+        <button class="light" id="winMin" title="Réduire" aria-label="Réduire">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6"/></svg>
+        </button>
+        <button class="light" id="winMax" title="Agrandir" aria-label="Agrandir">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 6h5M6 3.5v5"/></svg>
+        </button>
+      </div>
+
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 28 28" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5cc8f2"/><stop offset="1" stop-color="#8b9cff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="14" cy="14" r="13" fill="url(#logoGrad)"/>
+          <rect x="6.6" y="9" width="14.8" height="10" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <path d="M10 14h8M10 14l1.9-1.9M10 14l1.9 1.9M18 14l-1.9-1.9M18 14l-1.9 1.9" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>ResoStretch</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-page="resolution">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg>
+          <span>Résolution</span>
+        </button>
+      </nav>
+
+      <div class="grow"></div>
+
+      <nav class="nav">
+        <button class="nav-item" data-page="reglages">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+          <span>Réglages</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <h1 id="pageTitle">Résolution</h1>
+        <div class="topbar-tools">
+          <div class="chip" id="currentChip"><span class="dot"></span><span class="chip-text" id="currentChipText">—</span></div>
+          <button class="icon-btn" id="refreshBtn" title="Actualiser les écrans et les résolutions" aria-label="Actualiser">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="pages">
+        <!-- ===================== Résolution ===================== -->
+        <section class="page wide" id="page-resolution">
+          <div class="workspace">
+            <div class="card preview-card">
+              <div class="card-head">
+                <h3>Rendu</h3>
+                <span class="grow"></span>
+                <div class="segmented" id="sourceSeg">
+                  <button data-value="scene">Scène de test</button>
+                  <button data-value="screen">Mon écran</button>
+                </div>
+                <button class="icon-btn" id="recaptureBtn" title="Reprendre une capture de l'écran" aria-label="Reprendre la capture" hidden>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5V7a2 2 0 0 1 2-2h1.5M16.5 5H18a2 2 0 0 1 2 2v1.5M20 15.5V17a2 2 0 0 1-2 2h-1.5M7.5 19H6a2 2 0 0 1-2-2v-1.5"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+                <label class="inline-switch">
+                  <span>Comparer</span>
+                  <button class="switch" role="switch" id="compareSwitch" aria-label="Comparer avant et après"><span></span></button>
+                </label>
+              </div>
+              <div class="preview-stage">
+                <canvas id="previewCanvas"></canvas>
+                <p class="stage-message" id="stageMessage" hidden></p>
+              </div>
+              <div class="stats">
+                <div class="stat"><small>Format</small><strong id="statRatio">—</strong><span id="statRatioSub">—</span></div>
+                <div class="stat"><small>Étirement</small><strong id="statStretch">—</strong><span id="statStretchSub">—</span></div>
+                <div class="stat"><small>Pixels à calculer</small><strong id="statPixels">—</strong><span id="statPixelsSub">—</span></div>
+                <div class="stat"><small>Écran rempli</small><strong id="statFill">—</strong><span id="statFillSub">—</span></div>
+              </div>
+            </div>
+
+            <div class="card controls-card">
+              <div class="block block-row">
+                <h3>Écran</h3>
+                <div class="select" id="monitorSelect">
+                  <button class="select-btn" id="monitorBtn">
+                    <span class="select-label" id="monitorLabel">—</span>
+                    <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+                  </button>
+                  <div class="select-menu" id="monitorMenu" hidden></div>
+                </div>
+              </div>
+
+              <div class="block">
+                <div class="block-head">
+                  <h3>Résolution</h3>
+                  <span class="block-hint" id="selectionHint"></span>
+                </div>
+                <div class="segmented fill" id="ratioSeg"></div>
+                <div class="mode-chips" id="modeChips"></div>
+                <div class="custom-row">
+                  <span class="custom-label">Personnalisée</span>
+                  <input class="num" id="customW" inputmode="numeric" maxlength="5" spellcheck="false" placeholder="Largeur" aria-label="Largeur">
+                  <span class="times">×</span>
+                  <input class="num" id="customH" inputmode="numeric" maxlength="5" spellcheck="false" placeholder="Hauteur" aria-label="Hauteur">
+                </div>
+                <p class="warn-text" id="customWarn" hidden></p>
+              </div>
+
+              <div class="block">
+                <h3>Fréquence</h3>
+                <div class="segmented wrap" id="refreshSeg"></div>
+              </div>
+
+              <div class="block">
+                <h3>Mise à l'échelle</h3>
+                <div class="segmented fill" id="scalingSeg">
+                  <button data-value="stretch">Étirée</button>
+                  <button data-value="aspect">Bandes noires</button>
+                  <button data-value="center">Centrée</button>
+                </div>
+                <small class="block-small" id="scalingHint"></small>
+              </div>
+
+              <div class="actions">
+                <button class="btn primary" id="applyBtn">Appliquer</button>
+                <button class="btn" id="revertBtn">
+                  <span>Revenir à la base</span>
+                  <span class="keys" id="revertKeys"></span>
+                </button>
+              </div>
+              <p class="notice" id="notice" hidden></p>
+
+              <div class="base-row">
+                <span class="base-text">Base : <strong id="baseLabel">—</strong></span>
+                <button class="text-btn" id="useCurrentBtn" title="La résolution affichée maintenant devient celle du retour à la base">Utiliser l'actuelle</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Réglages ===================== -->
+        <section class="page" id="page-reglages" hidden>
+          <div class="group">
+            <h3>Raccourcis</h3>
+            <div class="card rows">
+              <div class="setting">
+                <div class="label">
+                  <span>Revenir à la base</span>
+                  <small>Remet tout de suite la résolution de base sur chaque écran, même en jeu.</small>
+                </div>
+                <button class="hotkey" data-hotkey="revertHotkey" title="Cliquer puis taper la nouvelle combinaison">
+                  <span class="keys"></span>
+                </button>
+              </div>
+              <p class="error-text" data-hotkey-error="revert" hidden></p>
+              <div class="setting">
+                <div class="label">
+                  <span>Basculer base / dernière résolution</span>
+                  <small>Passe de la base à la dernière résolution que tu as gardée, et inversement.</small>
+                </div>
+                <button class="hotkey" data-hotkey="toggleHotkey" title="Cliquer puis taper la nouvelle combinaison">
+                  <span class="keys"></span>
+                </button>
+              </div>
+              <p class="error-text" data-hotkey-error="toggle" hidden></p>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Comportement</h3>
+            <div class="card rows">
+              <div class="setting">
+                <div class="label">
+                  <span>Garder la résolution après un redémarrage</span>
+                  <small>Enregistrée dans Windows : les jeux qui remettent la résolution du bureau gardent aussi l'étirement.</small>
+                </div>
+                <button class="switch" role="switch" data-key="persist" aria-label="Garder après un redémarrage"><span></span></button>
+              </div>
+              <div class="setting">
+                <div class="label">
+                  <span>Remettre la base en quittant</span>
+                  <small>Quand tu quittes ResoStretch ou que tu éteins le PC, seulement sur les écrans que l'appli a changés.</small>
+                </div>
+                <button class="switch" role="switch" data-key="restoreOnQuit" aria-label="Remettre la base en quittant"><span></span></button>
+              </div>
+              <div class="setting">
+                <div class="label">
+                  <span>Lancer au démarrage de Windows</span>
+                  <small>ResoStretch démarre discrètement dans la zone de notification, raccourcis prêts.</small>
+                </div>
+                <button class="switch" role="switch" data-key="launchAtLogin" aria-label="Lancer au démarrage"><span></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Apparence</h3>
+            <div class="card">
+              <div class="themes" id="themes"></div>
+              <div class="rows wallpaper-rows" id="wallpaperRows" hidden>
+                <div class="setting">
+                  <div class="label">
+                    <span>Fond d'écran</span>
+                    <small>Une image à toi, derrière le verre.</small>
+                  </div>
+                  <button class="btn" id="pickWallpaper">Choisir une image</button>
+                </div>
+                <div class="setting">
+                  <div class="label"><span>Assombrir</span></div>
+                  <input type="range" class="slider" id="wallpaperDim" min="0" max="0.9" step="0.01">
+                  <span class="value"></span>
+                </div>
+                <div class="setting">
+                  <div class="label"><span>Flou</span></div>
+                  <input type="range" class="slider" id="wallpaperBlur" min="0" max="40" step="1">
+                  <span class="value"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Une résolution manque ?</h3>
+            <div class="card help">
+              <p>ResoStretch propose les résolutions que ta carte graphique connaît. Pour en ajouter une (par exemple 1440 × 1080 sur un écran 1920 × 1080), crée-la une fois dans le logiciel de ta carte, puis appuie sur Actualiser en haut à droite.</p>
+              <ul>
+                <li><strong>NVIDIA</strong> : Panneau de configuration NVIDIA, Modifier la résolution, Personnaliser, Créer une résolution personnalisée.</li>
+                <li><strong>AMD</strong> : AMD Software, Paramètres, Affichage, Résolutions personnalisées.</li>
+                <li><strong>Intel</strong> : Intel Graphics Command Center, Affichage, Personnalisé.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Des bandes noires au lieu de l'étirement ?</h3>
+            <div class="card help">
+              <p>ResoStretch demande l'étirement à Windows, mais le pilote de la carte graphique peut imposer son propre réglage. Règle-le une fois sur « plein écran » :</p>
+              <ul>
+                <li><strong>NVIDIA</strong> : Panneau de configuration NVIDIA, Régler la taille et la position du bureau : mise à l'échelle en plein écran, effectuée par le GPU, et cocher la case qui passe devant le mode choisi par les jeux et programmes (Override).</li>
+                <li><strong>AMD</strong> : AMD Software, Paramètres, Affichage : mise à l'échelle GPU activée, mode plein panneau (Full panel).</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="footnote">ResoStretch 1.0 · Chaque nouvelle résolution doit être confirmée, sinon l'ancienne revient toute seule.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="preview.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

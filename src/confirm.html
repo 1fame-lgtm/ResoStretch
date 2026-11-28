@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr" data-theme="verre">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:">
+  <title>Garder cette résolution ?</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="reso.css">
+</head>
+<body class="confirm-body">
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-image"></div>
+    <div class="backdrop-dim"></div>
+  </div>
+
+  <div class="confirm">
+    <div class="confirm-head">
+      <svg class="logo" viewBox="0 0 28 28" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5cc8f2"/><stop offset="1" stop-color="#8b9cff"/>
+          </linearGradient>
+        </defs>
+        <circle cx="14" cy="14" r="13" fill="url(#logoGrad)"/>
+        <rect x="6.6" y="9" width="14.8" height="10" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <path d="M10 14h8M10 14l1.9-1.9M10 14l1.9 1.9M18 14l-1.9-1.9M18 14l-1.9 1.9" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="confirm-title">
+        <h2>Garder cette résolution ?</h2>
+        <p id="modeLabel">—</p>
+      </div>
+    </div>
+
+    <div class="countdown">
+      <div class="track"><span id="bar"></span></div>
+      <span class="countdown-text" id="countText">—</span>
+    </div>
+
+    <div class="confirm-actions">
+      <button class="btn" id="revertBtn"><span>Revenir</span><kbd>Échap</kbd></button>
+      <button class="btn primary" id="keepBtn"><span>Garder</span><kbd>Entrée</kbd></button>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="confirm.js"></script>
+</body>
+</html>

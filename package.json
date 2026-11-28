@@ -1,0 +1,48 @@
+{
+  "name": "resostretch",
+  "productName": "ResoStretch",
+  "version": "1.0.0",
+  "description": "Change ou étire la résolution de ton écran, avec un aperçu du rendu et un raccourci pour revenir à la base.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/selftest.js",
+    "shots": "electron scripts/shots.js",
+    "icon": "electron scripts/make-icon.js",
+    "dist": "electron-builder --win portable"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.3.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "koffi": "^3.3.8"
+  },
+  "build": {
+    "appId": "com.resostretch.app",
+    "productName": "ResoStretch",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "src/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/@koromix/**"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "ResoStretch.exe"
+    }
+  }
+}
